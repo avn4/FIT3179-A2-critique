@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Can Money Buy Football Power?</title>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+  <style>
+    :root{
+      --bg: #0f1720;
+      --card: #0b1220;
+      --fg: #e6eef6;
+      --muted: #9fb0c8;
+      --accent: #4d77d1;
+      --gap: 18px;
+    }
+    html,body{height:100%; margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{
+      background: linear-gradient(180deg,#061221 0%, #07122a 100%);
+      color:var(--fg);
+      padding:28px;
+      box-sizing:border-box;
+      -webkit-font-smoothing:antialiased;
+    }
+    header{display:flex; align-items:center; gap:16px; margin-bottom:18px;}
+    header h1{font-size:18px; margin:0;}
+    header p{margin:0; color:var(--muted); font-size:13px;}
+    nav {display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;}
+    button.view-btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--fg);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    button.view-btn.active{
+      background: linear-gradient(90deg, rgba(77,119,209,0.15), rgba(77,119,209,0.06));
+      box-shadow: 0 4px 18px rgba(77,119,209,0.08);
+      border-color: rgba(77,119,209,0.4);
+    }
+    main { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+    .vis-card{
+      background: var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+      min-height: 220px;
+    }
+    .vis-header{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px;}
+    .vis-title{font-weight:600; font-size:15px; color:var(--fg);}
+    .vis-meta{font-size:12px; color:var(--muted);}
+    /* containers for charts */
+    #vis-map, #vis-line, #vis-scatter { width:100%; height:420px; }
+    footer{margin-top:18px; color:var(--muted); font-size:13px;}
+    @media(min-width:1000px){
+      main{grid-template-columns: 1fr 1fr; }
+      #vis-map{height:520px}
+      #vis-line,#vis-scatter{height:420px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FIFA visualisations (Vega-Lite)</h1>
+      <p>Three Vega-Lite specs loaded from JSON files in the same folder.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Choose visualization">
+    <button class="view-btn active" data-target="all">Show all</button>
+    <button class="view-btn" data-target="map">Map (rank bands)</button>
+    <button class="view-btn" data-target="line">Line chart</button>
+    <button class="view-btn" data-target="scatter">Scatterplot</button>
+  </nav>
+
+  <main>
+    <section id="card-map" class="vis-card" data-name="map">
+      <div class="vis-header">
+        <div class="vis-title">FIFA Rank Map</div>
+        <div class="vis-meta">Source: <code>fifa_map.vg.json</code></div>
+      </div>
+      <div id="vis-map" role="img" aria-label="FIFA world rankings choropleth"></div>
+    </section>
+
+    <section id="card-line" class="vis-card" data-name="line">
+      <div class="vis-header">
+        <div class="vis-title">Football performance over time</div>
+        <div class="vis-meta">Source: <code>line_chart.vg.json</code></div>
+      </div>
+      <div id="vis-line" role="img" aria-label="Line chart of FIFA rankings over time"></div>
+    </section>
+
+    <section id="card-scatter" class="vis-card" data-name="scatter">
+      <div class="vis-header">
+        <div class="vis-title">Rank vs GDP per capita</div>
+        <div class="vis-meta">Source: <code>scatterplot.vg.json</code></div>
+      </div>
+      <div id="vis-scatter" role="img" aria-label="Scatterplot of rank vs gdp"></div>
+    </section>
+  </main>
+
+
+  <script src="./vega_lite_vis.js"></script>
+</body>
+</html>
+
+
+
